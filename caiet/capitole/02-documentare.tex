@@ -1,0 +1,49 @@
+\chapter{Documentare și stadiul actual}
+\etapa{S1-E2}
+Pentru fundamentarea temei am căutat atât soluțiile practice existente, cât și rezultatele teoretice despre
+împărțirea echitabilă și repartizarea sarcinilor. Pentru redactare am urmat recomandările din \cite{zobel2014}, iar
+pentru lucrul cu depozitul, \cite{progit}.
+
+\section{Surse și soluții existente}
+\textbf{Platforme de gestionare a sarcinilor.} Aplicații precum Jira, Trello sau Asana permit crearea sarcinilor și
+atribuirea lor, dar atribuirea se face manual, de către un coordonator. Ele nu propun o împărțire echilibrată și nu
+colectează preferințele membrilor.
+
+\textbf{Împărțirea echitabilă (fair division).} Teoria împărțirii echitabile \cite{brams1996} studiază cum se
+împart resurse sau obligații între mai multe persoane astfel încât rezultatul să fie considerat corect de toți.
+Ideea de a combina echilibrul volumului cu preferințele personale provine din această direcție.
+
+\textbf{Planificarea pe mașini paralele.} Dacă membrii echipei sunt priviți ca \enquote{mașini} și sarcinile ca
+\enquote{lucrări}, echilibrarea volumului devine problema minimizării încărcării maxime. Algoritmul LPT
+(\emph{Longest Processing Time}) al lui Graham \cite{graham1969} sortează lucrările descrescător și o dă pe fiecare
+mașinii cel mai puțin încărcate; rezultatul este cel mult de $\frac{4}{3}-\frac{1}{3m}$ ori mai slab decât optimul.
+
+\textbf{Problema de atribuire.} Când fiecare membru primește exact o sarcină și se urmărește maximizarea
+preferințelor, problema se rezolvă optim cu metoda ungară \cite{kuhn1955}. În cazul nostru un membru poate primi
+mai multe sarcini, deci am ales LPT, completat cu preferințele ca regulă de departajare.
+
+\textbf{Tehnologii.} Aplicația este scrisă în Python 3, folosind doar biblioteca standard: modulul \texttt{json}
+pentru salvarea datelor și \texttt{unittest} pentru testele automate \cite{pythondocs}.
+
+\textbf{Ce aduce tema.} Spre deosebire de platformele de mai sus, aplicația propune automat o împărțire, explică
+volumul fiecărui membru și ia în calcul preferințele, fiind în același timp simplă și ușor de folosit.
+
+\section{Planul individual de lucru}
+Planul pe semestrul 1, pe etapele E1–E7 (câte o etapă la două săptămâni):
+
+\begin{center}\sffamily\small
+\begin{tabular}{@{}l l p{0.6\linewidth}@{}}
+\toprule
+Etapa & Săptămâna & Activitatea planificată \\
+\midrule
+E1 & 2  & Alegerea temei și descrierea aplicației. \\
+E2 & 4  & Documentarea, sursele și planul individual de lucru. \\
+E3 & 6  & Analiza cerințelor și proiectarea soluției. \\
+E4 & 8  & Primele componente funcționale (membri, sarcini, repartizare). \\
+E5 & 10 & Integrarea într-o aplicație interactivă și datele de test. \\
+E6 & 12 & Versiunea de etapă testată: preferințe, salvare, teste automate, caietul. \\
+E7 & 14 & Finalizarea caietului și prezentarea. \\
+\bottomrule
+\end{tabular}
+\end{center}
+În semestrul 2 tema continuă cu o interfață grafică sau web și cu compararea mai multor algoritmi.

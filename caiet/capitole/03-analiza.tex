@@ -1,0 +1,35 @@
+\chapter{Analiza problemei}
+\etapa{S1-E3}
+
+\section{Cerințe funcționale}
+\begin{enumerate}
+  \item Adăugarea, listarea și ștergerea membrilor echipei.
+  \item Adăugarea, listarea și ștergerea sarcinilor, cu dificultate (1–5) și durată (ore).
+  \item Introducerea preferințelor fiecărui membru pentru fiecare sarcină (1–5).
+  \item Repartizarea automată a sarcinilor.
+  \item Afișarea rezultatului: sarcinile și volumul fiecărui membru, media și dezechilibrul.
+  \item Salvarea și încărcarea datelor, ca să nu fie reintroduse la fiecare rulare.
+\end{enumerate}
+
+\section{Datele}
+\begin{itemize}
+  \item \textbf{Membru}: nume (unic), preferințe (sarcină $\to$ valoare 1–5), sarcini atribuite, volum total.
+  \item \textbf{Sarcină}: denumire (unică), dificultate $d\in\{1,\dots,5\}$, durată $t>0$ ore,
+        volum $v = d\cdot t$.
+\end{itemize}
+
+\section{Constrângeri}
+\begin{itemize}
+  \item Fiecare sarcină se atribuie exact unui membru; un membru poate primi oricâte sarcini.
+  \item Datele invalide (nume gol sau duplicat, dificultate în afara intervalului, durată nepozitivă,
+        preferință invalidă) se resping cu un mesaj clar.
+  \item Repartizarea nu se poate face fără cel puțin un membru și o sarcină.
+  \item Aplicația trebuie să ruleze fără biblioteci externe.
+\end{itemize}
+
+\section{Criterii de evaluare a soluției}
+\begin{itemize}
+  \item \textbf{Echilibrul}: diferența dintre volumul maxim și cel minim al membrilor (cât mai mică).
+  \item \textbf{Respectarea preferințelor}: câte sarcini ajung la membri care le preferă.
+  \item \textbf{Corectitudinea}: toate sarcinile sunt atribuite, iar datele invalide sunt respinse.
+\end{itemize}

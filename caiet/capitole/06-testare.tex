@@ -1,0 +1,52 @@
+\chapter{Testarea și evaluarea}
+\etapa{S1-E6}
+Aplicația a fost verificată în două moduri: manual, prin meniu, cu datele de test din \texttt{Teste\_E5.md} și
+\texttt{Teste\_E6.md}, și automat, cu 9 teste scrise cu modulul \texttt{unittest} în fișierul
+\texttt{test\_S1\_E6.py}. Testele apelează direct funcțiile de logică, fără meniu.
+
+\section{Rezultatele testelor automate}
+\begin{table}[ht]\centering\sffamily\small
+\begin{tabular}{@{}l p{0.5\linewidth} l@{}}
+\toprule
+Nr. & Scenariul & Rezultatul \\
+\midrule
+1 & Distribuirea echilibrată (3 membri, 5 sarcini, volum total 22) & trecut \\
+2 & Echipa fără membri: repartizarea este refuzată & trecut \\
+3 & Dificultate invalidă (7): sarcina este respinsă & trecut \\
+4 & Lipsa sarcinilor: repartizarea este refuzată & trecut \\
+5 & Preferințele sunt respectate la volume egale & trecut \\
+6 & Preferință invalidă (9) este respinsă & trecut \\
+7 & Nume duplicat (\enquote{Andrei} / \enquote{andrei}) este respins & trecut \\
+8 & Ștergerea unei sarcini o elimină și din preferințe & trecut \\
+9 & Salvare și încărcare în JSON păstrează datele & trecut \\
+\bottomrule
+\end{tabular}
+\caption{Rezultatele testelor automate (9 din 9 trecute).}
+\end{table}
+
+\section{Evaluarea echilibrului}
+Pentru testul 1 (membrii Andrei, Maria, Alex; sarcini cu volumele 8, 6, 4, 2, 2) aplicația produce:
+\begin{table}[ht]\centering\sffamily\small
+\begin{tabular}{@{}l l r@{}}
+\toprule
+Membru & Sarcini & Volum \\
+\midrule
+Andrei & Implementare & 8 \\
+Maria & Testare, Verificare & 8 \\
+Alex & Documentație, Interfață & 6 \\
+\midrule
+\multicolumn{2}{@{}l}{Media / diferența maxim–minim} & 7{,}33 / 2 \\
+\bottomrule
+\end{tabular}
+\caption{Repartizarea pentru testul 1.}
+\end{table}
+Volumul maxim posibil al unui membru nu poate fi sub 8 (sarcina \enquote{Implementare} are singură volumul 8), deci
+repartizarea găsită este optimă din punctul de vedere al încărcării maxime.
+
+\section{Limite}
+\begin{itemize}
+  \item Algoritmul este euristic: în unele cazuri rare poate da o încărcare maximă mai mare decât optimul (cel mult
+        cu factorul $\frac{4}{3}$ \cite{graham1969}).
+  \item Toleranța de 2 puncte este fixă; o valoare configurabilă ar permite alegerea între echilibru și preferințe.
+  \item Interfața este în consolă; o interfață grafică ar fi mai ușor de folosit.
+\end{itemize}

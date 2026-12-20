@@ -1,0 +1,43 @@
+# Compilează caietul de practică (XeLaTeX) la fiecare push și, la fiecare etichetă (S1-E6 etc.),
+# îl publică la Releases, cu versiunea etapei scrisă pe copertă.
+name: Caietul de practica
+
+on:
+  push:
+    branches: [main]
+    tags: ['S*-E*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  caiet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Versiunea etapei
+        if: startsWith(github.ref, 'refs/tags/')
+        run: echo "\\etichetaetapa{${GITHUB_REF_NAME}}" > caiet/versiune.tex
+
+      - name: Compilare cu XeLaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: caiet.tex
+          working_directory: caiet
+          latexmk_use_xelatex: true
+
+      - name: Numele fișierului
+        run: cp caiet/caiet.pdf "Caiet-${GITHUB_REF_NAME}.pdf"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: caiet
+          path: Caiet-*.pdf
+
+      - name: Publicare la Releases
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: Caiet-${{ github.ref_name }}.pdf

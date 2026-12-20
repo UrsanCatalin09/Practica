@@ -1,0 +1,44 @@
+\chapter{Realizarea}
+\etapa{S1-E4, S1-E5}
+Aplicația a fost construită incremental, câte o versiune pe etapă; fiecare versiune se află în depozit în
+fișierele \texttt{S1-E4.py}, \texttt{S1-E5.py} și \texttt{S1-E6.py}.
+
+\section{Versiunea S1-E4: primele componente}
+Prima versiune conținea adăugarea membrilor și a sarcinilor (doar cu dificultate), repartizarea și afișarea
+rezultatelor, pe date fixe scrise în cod. Repartizarea folosea deja ideea LPT: sarcinile sortate descrescător și
+date, pe rând, membrului cu cel mai mic volum.
+
+\section{Versiunea S1-E5: integrarea}
+Componentele au fost integrate într-o aplicație interactivă, cu meniu și introducerea datelor de la tastatură.
+Volumul unei sarcini a devenit $\textit{dificultate}\times\textit{durată}$, s-a adăugat validarea datelor și s-au
+pregătit primele date de test.
+
+\section{Versiunea S1-E6: versiunea completă}
+În această etapă au fost adăugate preferințele membrilor, ștergerea membrilor și a sarcinilor, salvarea și
+încărcarea în format JSON, raportul cu media și dezechilibrul, validări suplimentare (nume duplicate, preferințe
+invalide) și testele automate. Codul a fost reorganizat: logica este separată de meniu, iar programul pornește
+doar prin \texttt{if \_\_name\_\_ == "\_\_main\_\_"}, astfel încât poate fi importat de teste.
+
+Partea centrală este funcția de repartizare; rândurile evidențiate aleg candidații și, dintre ei, pe cel cu
+preferința cea mai mare:
+\begin{cod}[highlightlines={10-12}]
+def distribuie_sarcini():
+    if not membri or not sarcini:
+        raise ValueError("Nu exista membri sau sarcini!")
+
+    for membru in membri:
+        membru["volum"] = 0
+        membru["sarcini"] = []
+
+    for sarcina in sorted(sarcini, key=lambda s: s["volum"], reverse=True):
+        volum_minim = min(m["volum"] for m in membri)
+        candidati = [m for m in membri if m["volum"] - volum_minim <= TOLERANTA]
+        ales = max(candidati, key=lambda m: (preferinta(m, sarcina), -m["volum"]))
+        ales["sarcini"].append(sarcina["nume"])
+        ales["volum"] += sarcina["volum"]
+\end{cod}
+Dacă un membru nu și-a exprimat preferința pentru o sarcină, aceasta este considerată neutră (valoarea 3).
+
+\section{Utilizare}
+Aplicația se pornește cu \texttt{py S1-E6.py} (sau \texttt{python3 S1-E6.py}), iar testele cu
+\texttt{py test\_S1\_E6.py}.

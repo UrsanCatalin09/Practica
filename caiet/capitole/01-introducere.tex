@@ -1,0 +1,32 @@
+\chapter{Introducere}
+\etapa{S1-E1}
+În orice echipă -- la un proiect de facultate, într-o firmă sau într-un grup de voluntari -- sarcinile trebuie
+împărțite între membri. De cele mai multe ori împărțirea se face \enquote{din ochi} sau după cine se oferă primul,
+ceea ce duce la un volum de muncă inegal și la nemulțumiri. Tema practicii este o aplicație care face această
+împărțire automat, după criterii clare, și care ține cont și de ce preferă fiecare membru.
+
+\section{Problema}
+Se dă o echipă de $m$ membri și o listă de $n$ sarcini. Fiecare sarcină are o dificultate (de la 1 la 5) și o
+durată estimată în ore; produsul lor este \emph{volumul de muncă} al sarcinii. Fiecare membru poate spune cât de
+mult îi place fiecare sarcină (o preferință de la 1 la 5). Trebuie atribuită fiecare sarcină exact unui membru,
+astfel încât:
+\begin{itemize}
+  \item volumele totale ale membrilor să fie cât mai apropiate (împărțire echitabilă);
+  \item pe cât posibil, membrii să primească sarcinile pe care le preferă.
+\end{itemize}
+Prima cerință este o variantă a problemei clasice de planificare pe mașini paralele (minimizarea încărcării maxime),
+care este NP-dificilă, așa că aplicația folosește un algoritm euristic cunoscut, cu garanție de calitate.
+
+\section{Obiectivele}
+\begin{enumerate}
+  \item Analiza problemei repartizării și alegerea unui algoritm cunoscut potrivit.
+  \item Implementarea unei aplicații în Python care permite introducerea membrilor, a sarcinilor și a preferințelor.
+  \item Repartizarea automată, echilibrată, a sarcinilor și afișarea unui raport.
+  \item Testarea aplicației cu date de test și teste automate.
+  \item Versionarea întregii activități într-un depozit Git, cu câte o etichetă pentru fiecare etapă.
+\end{enumerate}
+
+\begin{ideeprincipala}
+O aplicație simplă care împarte automat sarcinile unei echipe astfel încât volumul de muncă să fie echilibrat și
+preferințele membrilor să fie respectate cât mai mult.
+\end{ideeprincipala}

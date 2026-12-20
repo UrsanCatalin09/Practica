@@ -1,0 +1,32 @@
+\chapter{Proiectarea soluției}
+\etapa{S1-E3}
+
+\section{Arhitectura}
+Aplicația este un program Python de consolă, organizat pe două niveluri:
+\begin{itemize}
+  \item \textbf{logica aplicației}: funcții fără citiri sau afișări (\texttt{creeaza\_membru},
+        \texttt{creeaza\_sarcina}, \texttt{seteaza\_preferinta}, \texttt{distribuie\_sarcini},
+        \texttt{statistici}, \texttt{salveaza}, \texttt{incarca}), care pot fi testate automat;
+  \item \textbf{interfața}: un meniu în consolă care citește datele, apelează logica și afișează rezultatele.
+\end{itemize}
+Datele sunt păstrate în două liste de dicționare (\texttt{membri} și \texttt{sarcini}) și se pot salva în
+fișierul \texttt{date\_echipa.json}.
+
+\section{Algoritmul ales}
+Am ales algoritmul LPT \cite{graham1969}, completat cu preferințe:
+\begin{enumerate}
+  \item se calculează volumul fiecărei sarcini: $v = d\cdot t$;
+  \item sarcinile se sortează descrescător după volum;
+  \item pentru fiecare sarcină se determină volumul minim curent al membrilor și se rețin
+        \emph{candidații} -- membrii al căror volum depășește minimul cu cel mult o toleranță (2 puncte);
+  \item sarcina se dă candidatului cu preferința cea mai mare pentru ea (la egalitate, celui mai puțin încărcat).
+\end{enumerate}
+
+\textbf{Justificare.} LPT este simplu, rapid ($O(n\log n + nm)$) și are o garanție teoretică de calitate.
+Toleranța mică permite respectarea preferințelor fără a strica vizibil echilibrul. Metoda ungară \cite{kuhn1955}
+nu se potrivește direct, deoarece presupune câte o singură sarcină pe membru.
+
+\section{Interfața}
+Meniul principal oferă opțiunile: adaugă membru, adaugă sarcină, introdu preferințele unui membru, listează,
+distribuie, afișează rezultatele, șterge, salvează, încarcă și ieșire. Erorile sunt prinse și afișate fără ca
+programul să se oprească.
