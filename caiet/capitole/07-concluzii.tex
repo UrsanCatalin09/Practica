@@ -1,16 +1,41 @@
 \chapter{Concluzii și continuare}
 \etapa{S1-E7}
+
+\section{Ce s-a realizat}
 În semestrul 1 am realizat o aplicație funcțională care împarte automat sarcinile unei echipe folosind algoritmul
-LPT, completat cu preferințele membrilor. Aplicația validează datele, salvează și încarcă informațiile și afișează
-un raport cu echilibrul repartizării; corectitudinea este verificată de un set de teste automate.
+LPT \cite{graham1969}, completat cu preferințele membrilor. Aplicația validează datele, salvează și încarcă
+informațiile în format JSON și afișează un raport cu echilibrul repartizării. Corectitudinea este verificată de un
+set de 9 teste automate, iar întreaga activitate este versionată în depozit, cu câte o etichetă pentru fiecare etapă
+(S1-E1 … S1-E7). Rezultatele au fost prezentate la colocviu cu ajutorul prezentării din folderul
+\texttt{prezentare/} al depozitului.
 
-Am învățat să transform o problemă practică într-un model formal, să aleg un algoritm cunoscut și să-i justific
-alegerea, să organizez codul astfel încât să poată fi testat și să lucrez cu Git, pe etape marcate cu etichete.
+Raportat la obiectivele din capitolul 1:
+\begin{itemize}
+  \item problema repartizării a fost modelată și rezolvată cu un algoritm cunoscut, cu garanție de calitate;
+  \item aplicația permite introducerea preferințelor și ține cont de ele la repartizare;
+  \item repartizarea este echilibrată (pentru datele de test, optimă ca încărcare maximă);
+  \item aplicația este testată automat, iar activitatea este versionată pe etape.
+\end{itemize}
 
-\textbf{Continuarea în semestrul 2:}
+\section{Ce am învățat}
+Am învățat să transform o problemă practică într-un model formal, să caut în literatură un algoritm potrivit și
+să-i justific alegerea, să organizez codul astfel încât logica să poată fi testată separat de interfață și să
+lucrez cu Git pe etape marcate cu etichete. Am învățat și să redactez un document tehnic în \LaTeX{} și să
+automatizez compilarea lui cu GitHub Actions.
+
+\section{Dificultăți}
+\begin{itemize}
+  \item Echilibrul volumului și respectarea preferințelor sunt uneori în conflict; am rezolvat compromisul printr-o
+        toleranță mică în care preferințele au prioritate.
+  \item Prima versiune amesteca citirea datelor cu logica, ceea ce făcea testarea grea; în etapa E6 codul a fost
+        reorganizat.
+\end{itemize}
+
+\section{Continuarea în semestrul 2}
 \begin{itemize}
   \item o interfață grafică sau web pentru introducerea preferințelor;
-  \item compararea LPT cu alte metode (de exemplu programare liniară sau metoda ungară pentru cazul
+  \item compararea LPT cu alte metode (programare liniară, metoda ungară \cite{kuhn1955} pentru cazul
         \enquote{o sarcină pe membru});
-  \item toleranță configurabilă și un indicator numeric al satisfacției preferințelor.
+  \item toleranță configurabilă și un indicator numeric al satisfacției preferințelor;
+  \item teste pe date mai mari, generate aleator, și măsurarea timpului de execuție.
 \end{itemize}

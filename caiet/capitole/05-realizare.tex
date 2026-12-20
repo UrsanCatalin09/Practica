@@ -39,6 +39,27 @@ def distribuie_sarcini():
 \end{cod}
 Dacă un membru nu și-a exprimat preferința pentru o sarcină, aceasta este considerată neutră (valoarea 3).
 
+\section{Exemplu de rulare}
+Pentru datele testului 1 (trei membri, cinci sarcini), după opțiunile \enquote{Distribuie sarcinile} și
+\enquote{Afișează rezultatele}, aplicația afișează:
+\begin{Verbatim}[numbers=none]
+Membru: Andrei
+  - Implementare (volum 8, preferinta 3)
+  Volum total: 8
+
+Membru: Maria
+  - Testare (volum 6, preferinta 3)
+  - Verificare (volum 2, preferinta 3)
+  Volum total: 8
+
+Membru: Alex
+  - Documentatie (volum 4, preferinta 3)
+  - Interfata (volum 2, preferinta 3)
+  Volum total: 6
+
+Volum total: 22 | Medie: 7.33 | Diferenta max-min: 2
+\end{Verbatim}
+
 \section{Utilizare}
 Aplicația se pornește cu \texttt{py S1-E6.py} (sau \texttt{python3 S1-E6.py}), iar testele cu
 \texttt{py test\_S1\_E6.py}.

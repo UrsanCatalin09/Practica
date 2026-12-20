@@ -1,0 +1,235 @@
+% Prezentarea pentru colocviu · Practica de specialitate 1
+% Compilare: XeLaTeX (latexmk -xelatex prezentare.tex) sau automat în GitHub, la fiecare push și la fiecare etichetă.
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage{babel}
+\babelprovide[main,import]{romanian}
+\usepackage{fontspec}
+\setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, ItalicFont=*-italic,
+  BoldFont=*-bold, BoldItalicFont=*-bolditalic]
+\setmonofont{lmmono10}[Extension=.otf, UprightFont=*-regular, Scale=MatchLowercase]
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{fvextra}
+\usepackage{csquotes}
+
+% aceleași culori ca în caiet
+\definecolor{accent}{HTML}{1F3A5F}
+\definecolor{gri}{HTML}{555555}
+\definecolor{grideschis}{HTML}{F2F4F7}
+\definecolor{linie}{HTML}{9AA5B1}
+\definecolor{evidentiere}{HTML}{FFF3C4}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=accent}
+\setbeamercolor{title}{fg=accent}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{normal text}{fg=black}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamertemplate{itemize items}{\color{accent}\textbullet}
+\setbeamertemplate{footline}{%
+  \hbox{\hspace{4mm}\color{gri}\scriptsize Ursan Cătălin Dumitru · Practica de specialitate 1\hfill
+  \insertframenumber{} / \inserttotalframenumber\hspace{4mm}}\vspace{3mm}}
+\setbeamertemplate{frametitle}{\vspace{2mm}\insertframetitle\par\vspace{-1mm}{\color{linie}\rule{\linewidth}{0.5pt}}}
+\fvset{fontsize=\scriptsize,frame=lines,rulecolor=\color{linie},highlightcolor=evidentiere}
+
+\newcommand{\idee}[1]{\begin{beamercolorbox}[wd=\linewidth,sep=2mm]{idee}#1\end{beamercolorbox}}
+\setbeamercolor{idee}{bg=grideschis,fg=black}
+
+\title{Aplicație pentru împărțirea echitabilă\\ a sarcinilor într-o echipă}
+\subtitle{Colocviu · Practica de specialitate 1}
+\author{Ursan Cătălin Dumitru\\[1mm]\small Informatică, anul II}
+\institute{Coordonator: conf.~univ.~dr.~Cosmin Nicolae Sabo\\[1mm]
+  \footnotesize Universitatea Tehnică din Cluj-Napoca, Centrul Universitar Nord din Baia Mare}
+\date{Ianuarie 2027}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Problema}
+  \begin{itemize}
+    \item În echipe, sarcinile se împart de obicei \enquote{din ochi}: unii muncesc mult, alții puțin.
+    \item Instrumentele existente (Jira, Trello, Asana) permit doar atribuirea manuală.
+    \item \textbf{Tema nr.~8:} problema repartizării rezolvată cu un algoritm cunoscut și o interfață pentru
+          introducerea preferințelor.
+  \end{itemize}
+  \vspace{4mm}
+  \idee{\textbf{Scopul:} sarcinile se împart automat, astfel încât volumul de muncă să fie echilibrat,
+  iar fiecare membru să primească, pe cât posibil, sarcinile pe care le preferă.}
+\end{frame}
+
+\begin{frame}{Modelul}
+  \begin{columns}[T]
+    \begin{column}{0.5\linewidth}
+      \textbf{Date de intrare}
+      \begin{itemize}
+        \item $m$ membri, $n$ sarcini
+        \item sarcina: dificultate $d\in\{1..5\}$, durată $t$ ore
+        \item volumul sarcinii: $v = d\cdot t$
+        \item preferința membrului pentru sarcină: 1–5 (implicit 3)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\linewidth}
+      \textbf{Obiective}
+      \begin{itemize}
+        \item fiecare sarcină $\to$ exact un membru
+        \item volume totale cât mai apropiate
+        \item respectarea preferințelor
+      \end{itemize}
+      \vspace{2mm}
+      {\small\color{gri} Echilibrarea este problema planificării pe mașini paralele, NP-dificilă
+      $\Rightarrow$ algoritm euristic cu garanție.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Algoritmul: LPT cu preferințe}
+  \begin{enumerate}
+    \item Sarcinile se sortează \textbf{descrescător} după volum.
+    \item Pentru fiecare sarcină: \emph{candidații} sunt membrii cu volumul apropiat de minim
+          (diferență $\le 2$).
+    \item Sarcina merge la candidatul cu \textbf{preferința cea mai mare}.
+  \end{enumerate}
+  \vspace{2mm}
+  \begin{itemize}
+    \item LPT (Graham, 1969): rezultat cel mult de $\frac{4}{3}-\frac{1}{3m}$ ori față de optim.
+    \item Complexitate $O(n\log n + n\,m)$.
+    \item Metoda ungară (Kuhn, 1955) nu se aplică direct: presupune o singură sarcină pe membru.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[fragile]{Implementarea}
+  \begin{columns}[T]
+    \begin{column}{0.42\linewidth}
+      \begin{itemize}
+        \item Python 3, doar biblioteca standard
+        \item logica separată de meniul din consolă
+        \item salvare / încărcare în JSON
+        \item validarea tuturor datelor
+        \item 3 versiuni: \texttt{S1-E4}, \texttt{S1-E5}, \texttt{S1-E6}
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.56\linewidth}
+\begin{Verbatim}[highlightlines={3-5}]
+for sarcina in sorted(sarcini,
+        key=lambda s: s["volum"], reverse=True):
+    minim = min(m["volum"] for m in membri)
+    candidati = [m for m in membri
+                 if m["volum"] - minim <= TOLERANTA]
+    ales = max(candidati, key=lambda m:
+        (preferinta(m, sarcina), -m["volum"]))
+    ales["sarcini"].append(sarcina["nume"])
+    ales["volum"] += sarcina["volum"]
+\end{Verbatim}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Exemplu: 3 membri, 5 sarcini}
+  \begin{columns}[c]
+    \begin{column}{0.5\linewidth}
+      \small
+      \begin{tabular}{@{}lr@{}}
+        \toprule Sarcina & Volum \\ \midrule
+        Implementare & 8 \\ Testare & 6 \\ Documentație & 4 \\ Interfață & 2 \\ Verificare & 2 \\
+        \bottomrule
+      \end{tabular}
+      \vspace{3mm}
+
+      Diferența maxim–minim: \textbf{2}\\
+      Încărcarea maximă 8 este \textbf{optimă}.
+    \end{column}
+    \begin{column}{0.5\linewidth}
+      \begin{tikzpicture}[x=0.42cm,y=0.9cm]
+        \foreach \nume/\y in {Andrei/2,Maria/1,Alex/0}
+          \node[anchor=east,font=\small] at (-0.2,\y) {\nume};
+        \fill[accent] (0,1.7) rectangle (8,2.3);
+        \node[white,font=\scriptsize] at (4,2) {Implementare};
+        \fill[accent] (0,0.7) rectangle (6,1.3);
+        \node[white,font=\scriptsize] at (3,1) {Testare};
+        \fill[accent!55] (6,0.7) rectangle (8,1.3);
+        \fill[accent] (0,-0.3) rectangle (4,0.3);
+        \node[white,font=\scriptsize] at (2,0) {Documentație};
+        \fill[accent!55] (4,-0.3) rectangle (6,0.3);
+        \draw[linie] (0,-0.6) -- (8.5,-0.6);
+        \foreach \x in {0,2,4,6,8} \node[font=\scriptsize,gri] at (\x,-0.95) {\x};
+        \node[font=\scriptsize,gri,anchor=west] at (8.6,2) {8};
+        \node[font=\scriptsize,gri,anchor=west] at (8.6,1) {8};
+        \node[font=\scriptsize,gri,anchor=west] at (6.6,0) {6};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Testarea}
+  \begin{columns}[T]
+    \begin{column}{0.55\linewidth}
+      \small
+      \begin{tabular}{@{}rl@{}}
+        \toprule & Scenariul \\ \midrule
+        1 & distribuire echilibrată \\
+        2, 4 & echipă sau sarcini lipsă \\
+        3, 6 & dificultate / preferință invalidă \\
+        5 & preferințele sunt respectate \\
+        7 & nume duplicat \\
+        8 & ștergerea unei sarcini \\
+        9 & salvare și încărcare JSON \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.42\linewidth}
+      \vspace{6mm}
+      \centering
+      {\Huge\bfseries\color{accent} 9 / 9}\\[1mm]
+      teste automate trecute\\[1mm]
+      {\small\color{gri}(\texttt{unittest}, \texttt{test\_S1\_E6.py})}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Desfășurarea pe etape}
+  \small
+  \begin{tabular}{@{}l p{0.78\linewidth}@{}}
+    \toprule Eticheta & Ce s-a realizat \\ \midrule
+    S1-E1 & alegerea temei și descrierea aplicației \\
+    S1-E2 & documentarea și planul individual de lucru \\
+    S1-E3 & analiza cerințelor \\
+    S1-E4 & primele componente funcționale \\
+    S1-E5 & aplicație interactivă și date de test \\
+    S1-E6 & versiunea testată: preferințe, JSON, teste automate; caietul \\
+    S1-E7 & caietul semestrului și această prezentare \\
+    \bottomrule
+  \end{tabular}
+  \vspace{3mm}
+
+  {\color{gri}Depozit: \texttt{github.com/UrsanCatalin09/Practica} · caietul se compilează automat la Releases.}
+\end{frame}
+
+\begin{frame}{Concluzii și continuare}
+  \begin{columns}[T]
+    \begin{column}{0.5\linewidth}
+      \textbf{Realizat}
+      \begin{itemize}
+        \item repartizare automată cu un algoritm cunoscut
+        \item preferințele membrilor sunt luate în calcul
+        \item aplicație validată, testată și versionată
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.5\linewidth}
+      \textbf{Semestrul 2}
+      \begin{itemize}
+        \item interfață grafică sau web
+        \item comparație cu alte metode (programare liniară, metoda ungară)
+        \item toleranță configurabilă, teste pe date mari
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \vspace{8mm}
+  \centering{\Large\bfseries\color{accent} Vă mulțumesc!}
+\end{frame}
+
+\end{document}
